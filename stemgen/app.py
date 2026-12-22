@@ -32,6 +32,7 @@ def generate(
     jobs,
     codec,
     sample_rate,
+    bitrate,
     drum_stem_label,
     drum_stem_color,
     bass_stem_label,
@@ -93,7 +94,7 @@ def generate(
                         f"\t{warnings._formatwarnmsg_impl(message)}", fg="yellow"
                     )
 
-        out = NIStemFile(dst, codec, demucs.sample_rate, sample_rate)
+        out = NIStemFile(dst, codec, demucs.sample_rate, sample_rate, bitrate)
         out.write(original, stems)
         out.update_metadata(
             file,
@@ -122,6 +123,7 @@ def create(
     verbose,
     codec,
     sample_rate,
+    bitrate,
     drum_stem_label,
     drum_stem_color,
     bass_stem_label,
@@ -141,7 +143,7 @@ def create(
         "vocals": Track(vocal, sample_rate),
     }
 
-    out = NIStemFile(output, codec, sample_rate, sample_rate)
+    out = NIStemFile(output, codec, sample_rate, sample_rate, bitrate)
     out.write(original.read(), {k: v.read() for k, v in stems.items()})
     out.update_metadata(
         mastered if copy_id3tags_from_mastered else None,

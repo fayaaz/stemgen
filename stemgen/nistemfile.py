@@ -82,12 +82,18 @@ class NIStemFile:
     ]
 
     def __init__(
-        self, path, codec: Codec, input_sample_rate: int, output_sample_rate: int
+        self,
+        path,
+        codec: Codec,
+        input_sample_rate: int,
+        output_sample_rate: int,
+        bitrate: int = 256000,
     ):
         self.__path = path
         self.__codec = codec
         self.__input_sample_rate = input_sample_rate
         self.__output_sample_rate = output_sample_rate
+        self.__bitrate = bitrate
 
     def __write_tensor_in_chunks(self, path, tensor, progress):
         cursor = 0
@@ -162,7 +168,7 @@ class NIStemFile:
                 # Enable flac muxing in mp4
                 cmd.extend(["-strict", "-2"])
             elif self.__codec != Codec.ALAC:
-                cmd.extend(["-b:a", "256000"])
+                cmd.extend(["-b:a", str(self.__bitrate)])
             if self.__codec == Codec.OPUS:
                 cmd.extend(["-strict", "-2"])
             cmd.append(str(self.__path))

@@ -53,6 +53,12 @@ def common_options(func):
         type=click.Choice([str(s.value) for s in SampleRate]),
     )
     @click.option(
+        "--bitrate",
+        default=256000,
+        type=int,
+        help="Bitrate in bits/s for each lossy stem stream (AAC/Opus).",
+    )
+    @click.option(
         "--drum-stem-label",
         callback=validate_stem_label,
         metavar="<label>",
@@ -206,6 +212,7 @@ def generate(
     jobs,
     codec,
     sample_rate,
+    bitrate,
     drum_stem_label,
     drum_stem_color,
     bass_stem_label,
@@ -235,6 +242,7 @@ def generate(
         jobs,
         codec,
         sample_rate,
+        bitrate,
         drum_stem_label,
         drum_stem_color,
         bass_stem_label,
@@ -300,6 +308,7 @@ def create(
     verbose,
     codec,
     sample_rate,
+    bitrate,
     drum_stem_label,
     drum_stem_color,
     bass_stem_label,
@@ -325,6 +334,7 @@ def create(
         verbose,
         codec,
         sample_rate,
+        bitrate,
         drum_stem_label,
         drum_stem_color,
         bass_stem_label,
